@@ -5,1251 +5,1374 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Liquidador de Boutique</title>
 <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
   :root {
-    --green-dark: #3d7a5e;
-    --green-mid: #5a9e7c;
-    --green-light: #a8d5b5;
-    --green-pale: #e8f5ee;
-    --coral: #e07b5a;
-    --coral-light: #f5d5ca;
-    --warm-white: #faf8f5;
-    --card-bg: #ffffff;
-    --text-dark: #2c3e35;
-    --text-mid: #4a6358;
-    --text-light: #7a9a8a;
-    --border: #d0e8da;
-    --shadow: 0 2px 12px rgba(61,122,94,0.10);
-    --radius: 14px;
-    --radius-sm: 8px;
+    --green-light: #e8f5e9;
+    --green-mid:   #c8e6c9;
+    --green-main:  #4caf50;
+    --green-dark:  #388e3c;
+    --coral:       #ff7043;
+    --coral-dark:  #e64a19;
+    --white:       #ffffff;
+    --off-white:   #fafafa;
+    --gray-100:    #f5f5f5;
+    --gray-200:    #eeeeee;
+    --gray-400:    #bdbdbd;
+    --gray-600:    #757575;
+    --gray-800:    #424242;
+    --text:        #2e2e2e;
+    --shadow:      0 2px 8px rgba(0,0,0,0.10);
+    --shadow-lg:   0 4px 18px rgba(0,0,0,0.14);
+    --radius:      12px;
+    --radius-sm:   8px;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: var(--warm-white);
-    color: var(--text-dark);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     font-size: 16px;
-    line-height: 1.5;
+    background: var(--gray-100);
+    color: var(--text);
     min-height: 100vh;
   }
 
-  /* HEADER */
-  #app-header {
+  /* ========== HEADER ========== */
+  header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--green-dark);
-    color: #fff;
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 100%);
+    color: white;
+    padding: 14px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 18px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    gap: 12px;
+    box-shadow: var(--shadow-lg);
   }
-  #app-header h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em; }
-  #app-header .subtitle { font-size: 0.75rem; opacity: 0.78; }
-  #btn-reset {
+  header h1 {
+    font-size: clamp(1rem, 4vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+  }
+  header h1 small {
+    display: block;
+    font-size: 0.7em;
+    font-weight: 400;
+    opacity: 0.82;
+    margin-top: 1px;
+  }
+
+  .btn-reset {
+    flex-shrink: 0;
     background: var(--coral);
-    color: #fff;
+    color: white;
     border: none;
     border-radius: var(--radius-sm);
-    padding: 8px 14px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    padding: 9px 18px;
+    font-size: 0.88rem;
+    font-weight: 700;
     cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
     white-space: nowrap;
-    transition: background 0.2s;
   }
-  #btn-reset:active { background: #c5623e; }
+  .btn-reset:hover  { background: var(--coral-dark); }
+  .btn-reset:active { transform: scale(0.96); }
 
-  /* MAIN LAYOUT */
-  main {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 16px 12px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
+  /* ========== MAIN ========== */
+  main { max-width: 980px; margin: 0 auto; padding: 22px 16px 70px; }
 
-  /* CARDS */
+  /* ========== CARDS ========== */
   .card {
-    background: var(--card-bg);
+    background: var(--white);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    margin-bottom: 20px;
     overflow: hidden;
   }
   .card-header {
+    background: var(--green-light);
+    padding: 13px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 16px;
-    background: var(--green-pale);
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    user-select: none;
-    gap: 8px;
+    border-bottom: 1.5px solid var(--green-mid);
   }
   .card-header h2 {
-    font-size: 0.97rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--green-dark);
-    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
   }
-  .card-header .badge {
-    background: var(--green-light);
-    color: var(--green-dark);
-    border-radius: 20px;
-    padding: 2px 9px;
-    font-size: 0.72rem;
-    font-weight: 600;
-  }
-  .card-header .chevron {
-    font-size: 1.1rem;
-    color: var(--green-mid);
-    transition: transform 0.25s;
-  }
-  .card-header.open .chevron { transform: rotate(180deg); }
-  .card-body {
-    padding: 16px;
-    display: none;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .card-body.open { display: flex; }
+  .card-body { padding: 18px 20px; }
 
-  /* CONFIG PANEL */
-  .config-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  /* ========== COLLAPSIBLE ========== */
+  .config-toggle {
+    background: none;
+    border: 2px solid var(--green-main);
+    color: var(--green-dark);
+    border-radius: var(--radius-sm);
+    padding: 6px 13px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
   }
-  .config-field {
+  .config-toggle:hover { background: var(--green-light); }
+  .config-toggle .arrow { transition: transform 0.25s; display: inline-block; }
+  .config-toggle.open .arrow { transform: rotate(180deg); }
+
+  .collapsible-body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.38s ease;
+  }
+  .collapsible-body.open { max-height: 9999px; }
+
+  /* ========== FORM ========== */
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: flex-end;
+  }
+  .form-group {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
+    flex: 1;
+    min-width: 130px;
   }
-  .config-field.full { grid-column: 1/-1; }
-  .config-field label {
+  .form-group label {
     font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-mid);
+    font-weight: 700;
+    color: var(--gray-600);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.4px;
   }
-  input[type="text"], input[type="number"] {
-    border: 1.5px solid var(--border);
+  .form-group input[type="number"],
+  .form-group input[type="text"] {
+    border: 1.5px solid var(--gray-400);
     border-radius: var(--radius-sm);
     padding: 9px 11px;
     font-size: 0.95rem;
-    color: var(--text-dark);
-    background: var(--warm-white);
-    transition: border-color 0.2s;
+    color: var(--text);
+    background: var(--off-white);
+    transition: border-color 0.18s;
     width: 100%;
+  }
+  .form-group input:focus {
     outline: none;
-  }
-  input:focus { border-color: var(--green-mid); background: #fff; }
-
-  /* RADIO TOGGLE */
-  .toggle-group {
-    display: flex;
-    gap: 0;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-  }
-  .toggle-group label {
-    flex: 1;
-    text-align: center;
-    padding: 8px 6px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-mid);
-    cursor: pointer;
-    background: var(--warm-white);
-    transition: background 0.18s, color 0.18s;
-    border: none;
-    text-transform: none;
-    letter-spacing: 0;
-  }
-  .toggle-group input[type="radio"] { display: none; }
-  .toggle-group input[type="radio"]:checked + label {
-    background: var(--green-mid);
-    color: #fff;
+    border-color: var(--green-main);
+    background: white;
   }
 
-  /* OVERRIDES TABLE */
-  .overrides-table-wrap {
-    overflow-x: auto;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
-  }
-  .overrides-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-  }
-  .overrides-table th {
-    background: var(--green-pale);
-    color: var(--text-mid);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 7px 10px;
-    text-align: left;
-    white-space: nowrap;
-  }
-  .overrides-table td {
-    padding: 7px 10px;
-    border-top: 1px solid var(--border);
-  }
-  .overrides-table td input[type="number"] {
-    width: 80px;
-    padding: 5px 7px;
-    font-size: 0.88rem;
-  }
-
-  /* EXPENSES */
-  #expenses-list { display: flex; flex-direction: column; gap: 8px; }
-  .expense-row {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 8px;
-    align-items: center;
-  }
-  .expense-row input[type="text"] { min-width: 0; }
-  .expense-row input[type="number"] { width: 110px; }
-  .btn-icon {
-    background: none;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    width: 36px;
-    height: 36px;
-    font-size: 1.1rem;
-    cursor: pointer;
-    color: var(--text-light);
+  /* Toggle */
+  .toggle-row {
     display: flex;
     align-items: center;
-    justify-content: center;
-    transition: background 0.15s, color 0.15s;
+    gap: 11px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .toggle-label { font-size: 0.9rem; font-weight: 700; color: var(--gray-800); }
+  .toggle-switch {
+    position: relative;
+    width: 52px;
+    height: 28px;
     flex-shrink: 0;
   }
-  .btn-icon:hover { background: var(--coral-light); color: var(--coral); border-color: var(--coral-light); }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .slider {
+    position: absolute; cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--gray-400);
+    border-radius: 28px;
+    transition: background 0.22s;
+  }
+  .slider::before {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    left: 3px; top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.22s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+  }
+  .toggle-switch input:checked + .slider { background: var(--green-main); }
+  .toggle-switch input:checked + .slider::before { transform: translateX(24px); }
+  .toggle-desc { font-size: 0.82rem; color: var(--gray-600); }
 
-  /* SECTION BUTTON */
-  .btn-add {
-    background: none;
-    border: 1.5px dashed var(--green-light);
-    border-radius: var(--radius-sm);
-    padding: 8px;
-    font-size: 0.85rem;
-    color: var(--green-mid);
-    font-weight: 600;
-    cursor: pointer;
-    width: 100%;
-    text-align: center;
-    transition: background 0.15s;
-  }
-  .btn-add:hover { background: var(--green-pale); }
-
-  /* UPLOAD ZONE */
-  .upload-zone {
-    border: 2px dashed var(--green-light);
-    border-radius: var(--radius);
-    padding: 20px 14px;
-    text-align: center;
-    cursor: pointer;
-    transition: background 0.18s, border-color 0.18s;
-    position: relative;
-  }
-  .upload-zone:hover, .upload-zone.drag { background: var(--green-pale); border-color: var(--green-mid); }
-  .upload-zone input[type="file"] {
-    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
-  }
-  .upload-zone .upload-icon { font-size: 2rem; margin-bottom: 6px; }
-  .upload-zone .upload-text { font-size: 0.88rem; color: var(--text-mid); }
-  .upload-zone .upload-hint { font-size: 0.75rem; color: var(--text-light); margin-top: 4px; }
-  .upload-zone.has-file { border-color: var(--green-mid); background: var(--green-pale); }
-  .upload-zone.has-file .upload-icon::before { content: "✅"; }
-  .file-name {
-    font-size: 0.8rem;
-    color: var(--green-dark);
-    font-weight: 600;
-    margin-top: 4px;
-    word-break: break-all;
-  }
-
-  /* DATA TABLES */
-  .data-table-wrap {
-    overflow-x: auto;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
-    margin-top: 4px;
-  }
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-  }
-  .data-table th {
-    background: var(--green-pale);
-    color: var(--text-mid);
+  /* ========== TABLES ========== */
+  .table-wrapper { overflow-x: auto; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  thead tr { background: var(--green-light); }
+  thead th {
+    padding: 9px 12px;
+    text-align: left;
     font-size: 0.75rem;
     font-weight: 700;
+    color: var(--green-dark);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 8px 10px;
-    text-align: left;
+    letter-spacing: 0.4px;
+    border-bottom: 2px solid var(--green-mid);
     white-space: nowrap;
   }
-  .data-table td {
-    padding: 6px 10px;
-    border-top: 1px solid var(--border);
-    vertical-align: middle;
+  tbody tr { border-bottom: 1px solid var(--gray-200); transition: background 0.12s; }
+  tbody tr:hover { background: #f9fbe7; }
+  tbody td { padding: 7px 10px; vertical-align: middle; }
+  tbody td input[type="text"],
+  tbody td input[type="number"] {
+    width: 100%;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 0.9rem;
+    background: var(--off-white);
+    transition: border-color 0.18s;
+    min-width: 80px;
   }
-  .data-table td[contenteditable="true"] {
+  tbody td input:focus {
     outline: none;
-    background: transparent;
+    border-color: var(--green-main);
+    background: white;
   }
-  .data-table td[contenteditable="true"]:focus {
-    background: #fffbe8;
-    border-radius: 4px;
-  }
-  .data-table .del-cell { width: 36px; text-align: center; }
-  .del-row-btn {
-    background: none;
+
+  /* ========== BUTTONS ========== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     border: none;
-    font-size: 1.1rem;
-    cursor: pointer;
-    color: var(--text-light);
-    padding: 2px 5px;
-    border-radius: 5px;
-    transition: color 0.15s, background 0.15s;
-  }
-  .del-row-btn:hover { color: var(--coral); background: var(--coral-light); }
-
-  /* SECTION LABEL */
-  .section-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-light);
-    margin-bottom: 2px;
-  }
-
-  /* CALC BUTTON */
-  #btn-calcular {
-    background: var(--green-dark);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius);
-    padding: 16px;
-    font-size: 1.05rem;
-    font-weight: 700;
-    cursor: pointer;
-    width: 100%;
-    letter-spacing: 0.03em;
-    transition: background 0.2s, transform 0.1s;
-    box-shadow: 0 3px 10px rgba(61,122,94,0.25);
-  }
-  #btn-calcular:active { background: #2e5e48; transform: scale(0.98); }
-
-  /* RESULTS */
-  #results-section { display: none; flex-direction: column; gap: 14px; }
-  #results-section.visible { display: flex; }
-
-  .result-card {
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-  .result-card-header {
-    background: var(--green-dark);
-    color: #fff;
-    padding: 12px 16px;
-  }
-  .result-card-header h3 { font-size: 0.95rem; font-weight: 700; }
-  .result-table-wrap { overflow-x: auto; }
-  .result-table {
-    width: 100%;
-    border-collapse: collapse;
+    border-radius: var(--radius-sm);
+    padding: 8px 15px;
     font-size: 0.87rem;
-  }
-  .result-table th {
-    background: var(--green-pale);
-    color: var(--text-mid);
-    font-size: 0.73rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 8px 10px;
-    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-add { background: var(--green-light); color: var(--green-dark); }
+  .btn-add:hover { background: var(--green-mid); }
+
+  .btn-del {
+    background: #ffebee;
+    color: #c62828;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s;
     white-space: nowrap;
   }
-  .result-table td {
-    padding: 9px 10px;
-    border-top: 1px solid var(--border);
-    vertical-align: top;
-  }
-  .result-table tr:last-child td {
-    font-weight: 700;
-    background: var(--green-pale);
-  }
-  .amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .highlight { color: var(--green-dark); font-weight: 700; }
+  .btn-del:hover { background: #ffcdd2; }
 
-  /* NET BALANCE */
-  #net-balance-card {
-    background: var(--green-dark);
+  .btn-calcular {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    margin: 6px auto 26px;
+    background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+    color: white;
+    border: none;
     border-radius: var(--radius);
-    padding: 22px 18px;
-    color: #fff;
-    box-shadow: 0 4px 16px rgba(61,122,94,0.3);
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 16px rgba(76,175,80,0.38);
+    transition: all 0.2s;
   }
-  #net-balance-card h3 { font-size: 0.88rem; opacity: 0.82; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
-  .balance-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 7px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.12);
-    font-size: 0.92rem;
+  .btn-calcular:hover {
+    background: linear-gradient(135deg, var(--green-dark), #2e7d32);
+    box-shadow: 0 6px 22px rgba(76,175,80,0.48);
+    transform: translateY(-1px);
   }
-  .balance-row:last-child { border-bottom: none; }
-  .balance-row .label { opacity: 0.85; }
-  .balance-row .val { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .balance-row.total {
-    margin-top: 8px;
-    padding-top: 12px;
-    border-top: 2px solid rgba(255,255,255,0.3);
-    border-bottom: none;
-  }
-  .balance-row.total .label { font-size: 1rem; font-weight: 700; opacity: 1; }
-  .balance-row.total .val { font-size: 1.4rem; }
-  .val.positive { color: #9ff5c1; }
-  .val.negative { color: #ffa07a; }
+  .btn-calcular:active { transform: translateY(0); }
 
-  /* DIVIDER */
-  .divider {
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  /* ========== DROP ZONE ========== */
+  .drop-zone {
+    border: 2.5px dashed var(--green-mid);
+    border-radius: var(--radius-sm);
+    padding: 18px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--green-light);
+    margin-bottom: 14px;
+    position: relative;
+    user-select: none;
+  }
+  .drop-zone:hover, .drop-zone.dragover {
+    border-color: var(--green-main);
+    background: #d0ecd1;
+  }
+  .drop-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0;
+    cursor: pointer; width: 100%; height: 100%;
+  }
+  .drop-zone .dz-icon { font-size: 1.9rem; margin-bottom: 5px; display: block; }
+  .drop-zone p { font-size: 0.86rem; color: var(--gray-600); margin: 0; line-height: 1.5; }
+  .drop-zone p strong { color: var(--green-dark); }
+  .file-chip {
+    display: none;
+    margin-top: 7px;
+    font-size: 0.8rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    background: white;
+    border-radius: 4px;
+    padding: 3px 9px;
+    border: 1px solid var(--green-mid);
+  }
+
+  /* ========== SECTION LABELS ========== */
+  .sec-label {
+    font-size: 0.77rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-600);
+    margin: 0 0 8px;
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: var(--text-light);
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    gap: 7px;
   }
-  .divider::before, .divider::after {
+  .sec-label::after {
     content: '';
     flex: 1;
     height: 1px;
-    background: var(--border);
+    background: var(--gray-200);
   }
 
-  /* SALARY SECTION */
-  #salary-fixed-wrap, #salary-hourly-wrap { display: none; }
-  #salary-fixed-wrap.active, #salary-hourly-wrap.active { display: block; }
-
-  .salary-fixed-grid {
+  /* ========== GASTOS ========== */
+  .gasto-row {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .salary-emp-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px;
+    gap: 9px;
     align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .gasto-row input[type="text"] {
+    flex: 2;
+    min-width: 120px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 6px;
+    padding: 8px 10px;
     font-size: 0.9rem;
+    background: var(--off-white);
+    transition: border-color 0.18s;
   }
-  .salary-emp-row .emp-name {
-    color: var(--text-dark);
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .gasto-row input[type="number"] {
+    flex: 1;
+    min-width: 90px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    background: var(--off-white);
+    transition: border-color 0.18s;
   }
-  .salary-emp-row input[type="number"] { width: 110px; }
+  .gasto-row input:focus {
+    outline: none;
+    border-color: var(--green-main);
+    background: white;
+  }
 
-  /* TOAST */
-  #toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: var(--text-dark);
-    color: #fff;
-    padding: 11px 20px;
-    border-radius: 30px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    z-index: 9999;
-    transition: transform 0.3s ease;
-    pointer-events: none;
+  /* ========== OVERRIDE TABLE ========== */
+  #overrideContainer .empty-msg {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    font-style: italic;
+  }
+  #overrideContainer table thead th { background: #fff3e0; color: #e65100; }
+  #overrideContainer table tbody td input {
+    width: 100%;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 0.9rem;
+    background: var(--off-white);
+    transition: border-color 0.18s;
+  }
+  #overrideContainer table tbody td input:focus {
+    outline: none;
+    border-color: var(--coral);
+    background: white;
+  }
+
+  /* ========== DIVIDER ========== */
+  .divider { height: 1px; background: var(--gray-200); margin: 18px 0; }
+
+  /* ========== RESULTS ========== */
+  #results { display: none; }
+  #results.visible { display: block; }
+
+  .res-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .res-header {
+    padding: 13px 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .res-header.green  { background: var(--green-light); color: var(--green-dark);  border-bottom: 2px solid var(--green-mid); }
+  .res-header.coral  { background: #fbe9e7;            color: var(--coral-dark);  border-bottom: 2px solid #ffccbc; }
+  .res-header.blue   { background: #e3f2fd;            color: #1565c0;            border-bottom: 2px solid #bbdefb; }
+  .res-header.purple { background: #f3e5f5;            color: #6a1b9a;            border-bottom: 2px solid #e1bee7; }
+  .res-body { padding: 16px 20px; }
+
+  .res-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .res-table th {
+    background: var(--gray-100);
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    border-bottom: 1px solid var(--gray-200);
     white-space: nowrap;
-    max-width: 90vw;
+  }
+  .res-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: middle;
+  }
+  .res-table tr:last-child td { border-bottom: none; }
+  .res-table .num  { text-align: right; font-variant-numeric: tabular-nums; }
+  .res-table .sub  { background: var(--green-light); font-weight: 700; }
+  .res-table .sub td { border-top: 2px solid var(--green-mid); }
+
+  /* ========== NET SUMMARY ========== */
+  .net-summary {
+    background: linear-gradient(135deg, var(--green-light), #f1f8e9);
+    border-radius: var(--radius);
+    padding: 26px 20px 22px;
     text-align: center;
   }
-  #toast.show { transform: translateX(-50%) translateY(0); }
+  .net-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+  }
+  .net-value {
+    font-size: clamp(1.9rem, 6vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .net-value.positive { color: var(--green-dark); }
+  .net-value.negative { color: #c62828; }
 
-  /* SCROLLBAR */
-  ::-webkit-scrollbar { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 10px; }
+  .net-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .net-item {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.07);
+  }
+  .ni-lbl { font-size: 0.74rem; color: var(--gray-600); font-weight: 700; text-align: center; text-transform: uppercase; letter-spacing: 0.3px; }
+  .ni-val { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .income  { color: var(--green-dark); }
+  .expense { color: var(--coral-dark); }
+  .net-highlight { border: 2px solid var(--green-mid); }
+  .net-highlight-neg { border: 2px solid #ffcdd2; }
 
-  @media (max-width: 420px) {
-    .config-grid { grid-template-columns: 1fr; }
-    .expense-row { grid-template-columns: 1fr auto; }
-    .expense-row input[type="number"] { grid-column: 1/-1; }
+  /* ========== TOAST ========== */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 18px;
+    background: var(--gray-800);
+    color: white;
+    padding: 11px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 0.87rem;
+    font-weight: 600;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.28s;
+    pointer-events: none;
+    max-width: 310px;
+  }
+  .toast.show    { opacity: 1; transform: translateY(0); }
+  .toast.success { background: var(--green-dark); }
+  .toast.error   { background: #c62828; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 540px) {
+    .card-body      { padding: 14px 12px; }
+    .card-header    { padding: 11px 14px; }
+    .net-grid       { grid-template-columns: 1fr 1fr; }
+    header          { padding: 11px 13px; }
+    .btn-calcular   { font-size: 1rem; padding: 14px 18px; }
   }
 </style>
 </head>
 <body>
 
-<header id="app-header">
-  <div>
-    <h1>Liquidador de Boutique</h1>
-    <div class="subtitle">Comisiones · Consignación · Balance</div>
-  </div>
-  <button id="btn-reset">↺ Nueva liquidación</button>
+<!-- ===== HEADER ===== -->
+<header>
+  <h1>Liquidador de Boutique <small>Cierre de período</small></h1>
+  <button class="btn-reset" onclick="resetAll()">&#8635; Nueva Liquidación</button>
 </header>
 
 <main>
 
-  <!-- CONFIG CARD -->
-  <div class="card" id="config-card">
-    <div class="card-header" onclick="toggleCard('config')">
-      <h2>⚙️ Configuración</h2>
-      <span class="badge">Editar</span>
-      <span class="chevron">▼</span>
-    </div>
-    <div class="card-body" id="config-body">
-      <div class="config-grid">
-        <div class="config-field">
-          <label>Comisión por defecto (%)</label>
-          <input type="number" id="cfg-commission" value="10" min="0" max="100" step="0.1">
+<!-- ===== CONFIG PANEL ===== -->
+<div class="card">
+  <div class="card-header">
+    <h2>&#9881;&#65039; Configuración</h2>
+    <button class="config-toggle" id="cfgToggleBtn" onclick="toggleConfig()">
+      Mostrar <span class="arrow">&#9660;</span>
+    </button>
+  </div>
+  <div class="collapsible-body" id="cfgBody">
+    <div class="card-body">
+
+      <!-- Row 1: global rates + currency -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>% Comisión por defecto</label>
+          <input type="number" id="cfgCommission" min="0" max="100" step="0.1" value="10" placeholder="10">
         </div>
-        <div class="config-field">
-          <label>Consignación (%)</label>
-          <input type="number" id="cfg-consignment" value="30" min="0" max="100" step="0.1">
+        <div class="form-group">
+          <label>% Consignación</label>
+          <input type="number" id="cfgConsignment" min="0" max="100" step="0.1" value="30" placeholder="30">
         </div>
-        <div class="config-field">
-          <label>Símbolo de moneda</label>
-          <input type="text" id="cfg-currency" value="$" maxlength="5" style="max-width:80px">
-        </div>
-        <div class="config-field full">
-          <label>Modo de salario base</label>
-          <div class="toggle-group">
-            <input type="radio" name="salary-mode" id="sm-fixed" value="fixed" checked>
-            <label for="sm-fixed">Monto fijo por empleado</label>
-            <input type="radio" name="salary-mode" id="sm-hourly" value="hourly">
-            <label for="sm-hourly">Tarifa por hora × horas</label>
-          </div>
-        </div>
-        <div class="config-field full" id="salary-fixed-wrap">
-          <label>Salario fijo por empleado</label>
-          <div class="salary-fixed-grid" id="salary-fixed-list">
-            <div style="font-size:0.82rem;color:var(--text-light)">Carga los datos de ventas para ver los empleados aquí.</div>
-          </div>
-        </div>
-        <div class="config-field full" id="salary-hourly-wrap">
-          <label>Tarifa por hora (misma para todos)</label>
-          <input type="number" id="cfg-hourly-rate" value="0" min="0" step="0.01">
-        </div>
-        <div class="config-field full">
-          <label>Ajustes de comisión por empleado</label>
-          <div id="overrides-wrap" style="font-size:0.82rem;color:var(--text-light)">
-            Carga los datos de ventas para ver los empleados aquí.
-          </div>
+        <div class="form-group" style="max-width:105px;">
+          <label>Moneda</label>
+          <input type="text" id="cfgCurrency" maxlength="4" value="$" placeholder="$">
         </div>
       </div>
-      <!-- OTHER EXPENSES -->
-      <div>
-        <div class="section-label" style="margin-bottom:8px">Otros gastos</div>
-        <div id="expenses-list"></div>
-        <button class="btn-add" onclick="addExpenseRow()" style="margin-top:8px">+ Agregar gasto</button>
+
+      <!-- Salary mode toggle -->
+      <div class="toggle-row">
+        <span class="toggle-label">Modo salario base:</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="cfgSalaryMode" onchange="onSalaryModeChange()">
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-desc" id="cfgSalaryDesc">Monto fijo por empleado</span>
       </div>
+
+      <!-- Per-employee overrides -->
+      <div class="sec-label" style="margin-top:4px;">Comisiones y salario por empleado</div>
+      <div id="overrideContainer">
+        <span class="empty-msg">Cargue datos de empleados para habilitar esta tabla.</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Other expenses -->
+      <div class="sec-label">Otros gastos del período</div>
+      <div id="gastosContainer"></div>
+      <div class="btn-row">
+        <button class="btn btn-add" onclick="addGasto()">&#43; Agregar gasto</button>
+      </div>
+
     </div>
   </div>
+</div>
 
-  <!-- EMPLOYEE SALES CARD -->
-  <div class="card">
-    <div class="card-header" onclick="toggleCard('sales')">
-      <h2>👤 Ventas por empleado</h2>
-      <span class="badge" id="sales-badge">0 filas</span>
-      <span class="chevron open">▼</span>
+<!-- ===== SECTION 1: Employee Sales ===== -->
+<div class="card">
+  <div class="card-header">
+    <h2>&#128100; Ventas por Empleado</h2>
+  </div>
+  <div class="card-body">
+    <div class="sec-label">Cargar CSV</div>
+    <div class="drop-zone" id="dz-empSales"
+         ondragover="dzOver(event,'dz-empSales')"
+         ondragleave="dzLeave('dz-empSales')"
+         ondrop="dzDrop(event,'dz-empSales','empSales')">
+      <input type="file" accept=".csv,.txt" id="file-empSales" onchange="onFileSelect(event,'empSales')">
+      <span class="dz-icon">&#128196;</span>
+      <p><strong>Arrastra tu CSV aquí</strong> o haz clic para seleccionar</p>
+      <p style="margin-top:4px;">Columnas: <em>Empleado / Nombre del empleado, Ventas netas</em></p>
+      <span class="file-chip" id="chip-empSales"></span>
     </div>
-    <div class="card-body open" id="sales-body">
-      <div class="upload-zone" id="upload-sales" ondragover="handleDrag(event,this)" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event,'sales')">
-        <input type="file" accept=".csv,text/csv" onchange="handleFileInput(event,'sales')">
-        <div class="upload-icon">📂</div>
-        <div class="upload-text">Subir <strong>employee-sales-*.csv</strong></div>
-        <div class="upload-hint">O arrastra el archivo aquí</div>
-        <div class="file-name" id="sales-filename"></div>
-      </div>
-      <div class="divider">o ingresa manualmente</div>
-      <div class="data-table-wrap">
-        <table class="data-table" id="sales-table">
-          <thead>
-            <tr>
-              <th>Nombre del empleado</th>
-              <th>Ventas netas</th>
-              <th class="del-cell"></th>
-            </tr>
-          </thead>
-          <tbody id="sales-tbody"></tbody>
-        </table>
-      </div>
-      <button class="btn-add" onclick="addDataRow('sales')">+ Agregar fila</button>
+    <div class="sec-label">Tabla de datos</div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Empleado</th><th>Ventas Netas</th><th style="width:40px;"></th></tr></thead>
+        <tbody id="tbody-empSales"></tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-add" onclick="addInputRow('empSales')">&#43; Agregar fila</button>
     </div>
   </div>
+</div>
 
-  <!-- CATEGORY SALES CARD -->
-  <div class="card">
-    <div class="card-header" onclick="toggleCard('cats')">
-      <h2>🏷️ Ventas por categoría</h2>
-      <span class="badge" id="cats-badge">0 filas</span>
-      <span class="chevron open">▼</span>
+<!-- ===== SECTION 2: Category Sales ===== -->
+<div class="card">
+  <div class="card-header">
+    <h2>&#127991;&#65039; Ventas por Categoría</h2>
+  </div>
+  <div class="card-body">
+    <div class="sec-label">Cargar CSV</div>
+    <div class="drop-zone" id="dz-catSales"
+         ondragover="dzOver(event,'dz-catSales')"
+         ondragleave="dzLeave('dz-catSales')"
+         ondrop="dzDrop(event,'dz-catSales','catSales')">
+      <input type="file" accept=".csv,.txt" id="file-catSales" onchange="onFileSelect(event,'catSales')">
+      <span class="dz-icon">&#128196;</span>
+      <p><strong>Arrastra tu CSV aquí</strong> o haz clic para seleccionar</p>
+      <p style="margin-top:4px;">Columnas: <em>Categoría, Ventas netas</em></p>
+      <span class="file-chip" id="chip-catSales"></span>
     </div>
-    <div class="card-body open" id="cats-body">
-      <div class="upload-zone" id="upload-cats" ondragover="handleDrag(event,this)" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event,'cats')">
-        <input type="file" accept=".csv,text/csv" onchange="handleFileInput(event,'cats')">
-        <div class="upload-icon">📂</div>
-        <div class="upload-text">Subir <strong>category-sales-summary-*.csv</strong></div>
-        <div class="upload-hint">O arrastra el archivo aquí</div>
-        <div class="file-name" id="cats-filename"></div>
-      </div>
-      <div class="divider">o ingresa manualmente</div>
-      <div class="data-table-wrap">
-        <table class="data-table" id="cats-table">
-          <thead>
-            <tr>
-              <th>Categoría</th>
-              <th>Ventas netas</th>
-              <th class="del-cell"></th>
-            </tr>
-          </thead>
-          <tbody id="cats-tbody"></tbody>
-        </table>
-      </div>
-      <button class="btn-add" onclick="addDataRow('cats')">+ Agregar fila</button>
+    <div class="sec-label">Tabla de datos</div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Categoría</th><th>Ventas Netas</th><th style="width:40px;"></th></tr></thead>
+        <tbody id="tbody-catSales"></tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-add" onclick="addInputRow('catSales')">&#43; Agregar fila</button>
     </div>
   </div>
+</div>
 
-  <!-- HOURS CARD -->
-  <div class="card">
-    <div class="card-header" onclick="toggleCard('hours')">
-      <h2>🕐 Horas trabajadas</h2>
-      <span class="badge" id="hours-badge">0 filas</span>
-      <span class="chevron open">▼</span>
+<!-- ===== SECTION 3: Hours ===== -->
+<div class="card">
+  <div class="card-header">
+    <h2>&#128336; Horas Trabajadas</h2>
+  </div>
+  <div class="card-body">
+    <div class="sec-label">Cargar CSV</div>
+    <div class="drop-zone" id="dz-hours"
+         ondragover="dzOver(event,'dz-hours')"
+         ondragleave="dzLeave('dz-hours')"
+         ondrop="dzDrop(event,'dz-hours','hours')">
+      <input type="file" accept=".csv,.txt" id="file-hours" onchange="onFileSelect(event,'hours')">
+      <span class="dz-icon">&#128196;</span>
+      <p><strong>Arrastra tu CSV aquí</strong> o haz clic para seleccionar</p>
+      <p style="margin-top:4px;">Columnas: <em>Empleado, Total de horas</em></p>
+      <span class="file-chip" id="chip-hours"></span>
     </div>
-    <div class="card-body open" id="hours-body">
-      <div class="upload-zone" id="upload-hours" ondragover="handleDrag(event,this)" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event,'hours')">
-        <input type="file" accept=".csv,text/csv" onchange="handleFileInput(event,'hours')">
-        <div class="upload-icon">📂</div>
-        <div class="upload-text">Subir <strong>total-hours-worked-*.csv</strong></div>
-        <div class="upload-hint">O arrastra el archivo aquí</div>
-        <div class="file-name" id="hours-filename"></div>
-      </div>
-      <div class="divider">o ingresa manualmente</div>
-      <div class="data-table-wrap">
-        <table class="data-table" id="hours-table">
+    <div class="sec-label">Tabla de datos</div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Empleado</th><th>Total de Horas</th><th style="width:40px;"></th></tr></thead>
+        <tbody id="tbody-hours"></tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-add" onclick="addInputRow('hours')">&#43; Agregar fila</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CALCULATE BUTTON ===== -->
+<button class="btn-calcular" onclick="calcular()">&#9654;&#65039; Calcular Liquidación</button>
+
+<!-- ===== RESULTS ===== -->
+<div id="results">
+
+  <!-- Block 1: Employee commissions -->
+  <div class="res-card">
+    <div class="res-header green">&#128100; Comisiones por Empleado</div>
+    <div class="res-body">
+      <div class="table-wrapper">
+        <table class="res-table">
           <thead>
             <tr>
               <th>Empleado</th>
-              <th>Total de horas</th>
-              <th class="del-cell"></th>
+              <th class="num">Ventas Netas</th>
+              <th class="num">% Comisión</th>
+              <th class="num">Monto Comisión</th>
+              <th class="num">Salario Base</th>
+              <th class="num">Total a Pagar</th>
             </tr>
           </thead>
-          <tbody id="hours-tbody"></tbody>
+          <tbody id="res-comisiones"></tbody>
         </table>
       </div>
-      <button class="btn-add" onclick="addDataRow('hours')">+ Agregar fila</button>
     </div>
   </div>
 
-  <!-- CALCULATE BUTTON -->
-  <button id="btn-calcular" onclick="calculate()">Calcular liquidación</button>
-
-  <!-- RESULTS -->
-  <div id="results-section">
-
-    <!-- Block 1: Commissions -->
-    <div class="result-card">
-      <div class="result-card-header"><h3>💰 Comisiones por empleado</h3></div>
-      <div class="result-table-wrap">
-        <table class="result-table" id="res-commissions">
-          <thead>
-            <tr>
-              <th>Empleado</th>
-              <th class="amount">Ventas netas</th>
-              <th class="amount">Comisión %</th>
-              <th class="amount">Comisión</th>
-              <th class="amount">Salario base</th>
-              <th class="amount">Total a pagar</th>
-            </tr>
-          </thead>
-          <tbody id="res-commissions-body"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Block 2: Consignment -->
-    <div class="result-card">
-      <div class="result-card-header"><h3>🎨 Pagos de consignación</h3></div>
-      <div class="result-table-wrap">
-        <table class="result-table" id="res-consignment">
+  <!-- Block 2: Consignment -->
+  <div class="res-card">
+    <div class="res-header coral">&#127991;&#65039; Pagos de Consignación</div>
+    <div class="res-body">
+      <div class="table-wrapper">
+        <table class="res-table">
           <thead>
             <tr>
               <th>Categoría</th>
-              <th class="amount">Ventas netas</th>
-              <th class="amount">Consignación %</th>
-              <th class="amount">A pagar al artesano</th>
+              <th class="num">Ventas Netas</th>
+              <th class="num">% Consignación</th>
+              <th class="num">Monto a Pagar</th>
             </tr>
           </thead>
-          <tbody id="res-consignment-body"></tbody>
+          <tbody id="res-consignacion"></tbody>
         </table>
       </div>
     </div>
-
-    <!-- Block 3: Other expenses -->
-    <div class="result-card" id="res-expenses-card">
-      <div class="result-card-header"><h3>🧾 Otros gastos</h3></div>
-      <div class="result-table-wrap">
-        <table class="result-table" id="res-expenses">
-          <thead>
-            <tr>
-              <th>Concepto</th>
-              <th class="amount">Monto</th>
-            </tr>
-          </thead>
-          <tbody id="res-expenses-body"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Block 4: Net Balance -->
-    <div id="net-balance-card">
-      <h3>Balance neto de la boutique</h3>
-      <div id="balance-rows"></div>
-    </div>
-
   </div>
 
+  <!-- Block 3: Other expenses -->
+  <div class="res-card">
+    <div class="res-header blue">&#128178; Otros Gastos</div>
+    <div class="res-body">
+      <div class="table-wrapper">
+        <table class="res-table">
+          <thead><tr><th>Concepto</th><th class="num">Monto</th></tr></thead>
+          <tbody id="res-gastos"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 4: Net summary -->
+  <div class="res-card">
+    <div class="res-header purple">&#9889; Resumen Neto de la Boutique</div>
+    <div class="res-body">
+      <div class="net-summary">
+        <div class="net-label">Saldo Neto del Período</div>
+        <div class="net-value positive" id="netValue">$0,00</div>
+        <div class="net-grid" id="netGrid"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /results -->
 </main>
 
-<div id="toast"></div>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
 
 <script>
-// ─── STATE ───────────────────────────────────────────────────────────────────
-const state = {
-  sales: [],   // [{name, amount}]
-  cats:  [],   // [{name, amount}]
-  hours: [],   // [{name, hours}]
+// ================================================================
+//  SECTION DEFINITIONS
+// ================================================================
+const SECTIONS = {
+  empSales: {
+    cols: [
+      { key: 'col0', label: 'Empleado',     type: 'text'   },
+      { key: 'col1', label: 'Ventas Netas', type: 'number' }
+    ]
+  },
+  catSales: {
+    cols: [
+      { key: 'col0', label: 'Categoría',    type: 'text'   },
+      { key: 'col1', label: 'Ventas Netas', type: 'number' }
+    ]
+  },
+  hours: {
+    cols: [
+      { key: 'col0', label: 'Empleado',       type: 'text'   },
+      { key: 'col1', label: 'Total de Horas', type: 'number' }
+    ]
+  }
 };
 
-// ─── CARD TOGGLE ─────────────────────────────────────────────────────────────
-function toggleCard(id) {
-  const body = document.getElementById(id === 'config' ? 'config-body' : id + '-body');
-  const header = body.previousElementSibling;
-  const isOpen = body.classList.contains('open');
-  body.classList.toggle('open', !isOpen);
-  header.classList.toggle('open', !isOpen);
+// ================================================================
+//  TOAST
+// ================================================================
+let _toastTimer = null;
+function toast(msg, type = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => { el.className = 'toast'; }, 3400);
 }
 
-// On load, open config once
-document.querySelector('#config-card .card-header').classList.add('open');
-document.getElementById('config-body').classList.add('open');
+// ================================================================
+//  CONFIG PANEL TOGGLE
+// ================================================================
+function toggleConfig() {
+  const body = document.getElementById('cfgBody');
+  const btn  = document.getElementById('cfgToggleBtn');
+  const open = body.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  btn.querySelector('.arrow').textContent = open ? '▲' : '▼';
+  const textNode = btn.firstChild;
+  if (textNode && textNode.nodeType === 3) textNode.textContent = open ? 'Ocultar ' : 'Mostrar ';
+}
 
-// ─── SALARY MODE TOGGLE ───────────────────────────────────────────────────────
-document.querySelectorAll('input[name="salary-mode"]').forEach(r => {
-  r.addEventListener('change', () => {
-    const mode = document.querySelector('input[name="salary-mode"]:checked').value;
-    document.getElementById('salary-fixed-wrap').classList.toggle('active', mode === 'fixed');
-    document.getElementById('salary-hourly-wrap').classList.toggle('active', mode === 'hourly');
+// ================================================================
+//  SALARY MODE
+// ================================================================
+function onSalaryModeChange() {
+  const hourly = document.getElementById('cfgSalaryMode').checked;
+  document.getElementById('cfgSalaryDesc').textContent = hourly
+    ? 'Tarifa por hora × horas trabajadas'
+    : 'Monto fijo por empleado';
+  rebuildOverrideTable();
+}
+
+// ================================================================
+//  INPUT TABLE HELPERS
+// ================================================================
+function addInputRow(section, vals) {
+  const tbody = document.getElementById('tbody-' + section);
+  const cols  = SECTIONS[section].cols;
+  const tr    = document.createElement('tr');
+
+  cols.forEach((col, i) => {
+    const td = document.createElement('td');
+    const inp = document.createElement('input');
+    inp.type = col.type;
+    inp.placeholder = col.label;
+    if (col.type === 'number') { inp.min = '0'; inp.step = '0.01'; }
+    if (vals && vals[i] !== undefined && vals[i] !== null) inp.value = vals[i];
+    td.appendChild(inp);
+    tr.appendChild(td);
   });
-});
-// Init
-document.getElementById('salary-fixed-wrap').classList.add('active');
 
-// ─── CURRENCY ────────────────────────────────────────────────────────────────
-function getCurrency() { return document.getElementById('cfg-currency').value || ''; }
-function fmt(n) { return getCurrency() + Number(n).toLocaleString('es', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  // Delete button cell
+  const tdDel = document.createElement('td');
+  const btnD  = document.createElement('button');
+  btnD.className = 'btn-del';
+  btnD.textContent = '×';
+  btnD.onclick = function() {
+    this.closest('tr').remove();
+    if (section === 'empSales') rebuildOverrideTable();
+  };
+  tdDel.appendChild(btnD);
+  tr.appendChild(tdDel);
+  tbody.appendChild(tr);
 
-// ─── CSV PARSING ─────────────────────────────────────────────────────────────
-function stripBOM(s) { return s.charCodeAt(0) === 0xFEFF ? s.slice(1) : s; }
-
-function detectDelimiter(line) {
-  const semi = (line.match(/;/g)||[]).length;
-  const comma = (line.match(/,/g)||[]).length;
-  return semi >= comma ? ';' : ',';
+  if (section === 'empSales') rebuildOverrideTable();
 }
 
-function parseAmount(raw) {
-  if (!raw && raw !== 0) return 0;
-  let s = String(raw).trim();
-  // Remove currency symbols (keep digits, dots, commas, minus)
-  s = s.replace(/[^\d.,$€£\-,]/g, '');
-  // Remove any currency symbols that remain
-  s = s.replace(/[$€£]/g, '');
-  // Determine if comma is decimal or thousands separator
-  const lastComma = s.lastIndexOf(',');
-  const lastDot = s.lastIndexOf('.');
-  if (lastComma > lastDot) {
-    // comma is decimal separator
-    s = s.replace(/\./g, '').replace(',', '.');
-  } else {
-    // dot is decimal separator (or no decimal)
-    s = s.replace(/,/g, '');
+function clearSection(section) {
+  document.getElementById('tbody-' + section).innerHTML = '';
+  const chip = document.getElementById('chip-' + section);
+  chip.textContent = '';
+  chip.style.display = 'none';
+  const fi = document.getElementById('file-' + section);
+  if (fi) fi.value = '';
+  if (section === 'empSales') rebuildOverrideTable();
+}
+
+function getSectionData(section) {
+  const rows = document.querySelectorAll('#tbody-' + section + ' tr');
+  const result = [];
+  rows.forEach(tr => {
+    const inputs = tr.querySelectorAll('input');
+    const v0 = inputs[0] ? inputs[0].value.trim() : '';
+    const v1 = inputs[1] ? inputs[1].value.trim() : '';
+    if (v0 || v1) result.push([v0, v1]);
+  });
+  return result;
+}
+
+// ================================================================
+//  OVERRIDE TABLE
+// ================================================================
+function rebuildOverrideTable() {
+  const container = document.getElementById('overrideContainer');
+  const hourly    = document.getElementById('cfgSalaryMode').checked;
+  const empData   = getSectionData('empSales');
+  const employees = empData.map(r => r[0]).filter(Boolean);
+
+  if (employees.length === 0) {
+    container.innerHTML = '<span class="empty-msg">Cargue datos de empleados para habilitar esta tabla.</span>';
+    return;
+  }
+
+  // Capture existing values before rebuild
+  const prev = {};
+  container.querySelectorAll('tr[data-emp]').forEach(tr => {
+    const inputs = tr.querySelectorAll('input');
+    prev[tr.dataset.emp] = { pct: inputs[0].value, sal: inputs[1].value };
+  });
+
+  const salColLabel = hourly ? 'Tarifa por hora' : 'Salario base fijo';
+
+  let html = `<div class="table-wrapper"><table>
+    <thead><tr>
+      <th>Empleado</th>
+      <th>% Comisión <small style="font-weight:400;text-transform:none;">(vacío = por defecto)</small></th>
+      <th>${escH(salColLabel)}</th>
+    </tr></thead>
+    <tbody>`;
+
+  employees.forEach(emp => {
+    const p = prev[emp] || { pct: '', sal: '' };
+    html += `<tr data-emp="${escA(emp)}">
+      <td style="font-weight:600;white-space:nowrap;padding:7px 10px;">${escH(emp)}</td>
+      <td><input type="number" min="0" max="100" step="0.1" placeholder="%" value="${escA(p.pct)}" style="width:80px;"></td>
+      <td><input type="number" min="0" step="0.01" placeholder="0.00" value="${escA(p.sal)}" style="width:110px;"></td>
+    </tr>`;
+  });
+
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+function getOverrides() {
+  const out = {};
+  document.querySelectorAll('#overrideContainer tr[data-emp]').forEach(tr => {
+    const inputs = tr.querySelectorAll('input');
+    const emp = tr.dataset.emp;
+    const pctStr = inputs[0].value.trim();
+    const salStr = inputs[1].value.trim();
+    out[emp] = {
+      pct: pctStr !== '' ? parseFloat(pctStr) : null,
+      sal: salStr !== '' ? parseFloat(salStr) : 0
+    };
+  });
+  return out;
+}
+
+// ================================================================
+//  OTHER EXPENSES
+// ================================================================
+function addGasto(name = '', amount = '') {
+  const container = document.getElementById('gastosContainer');
+  const row = document.createElement('div');
+  row.className = 'gasto-row';
+  const inp1 = document.createElement('input');
+  inp1.type = 'text';
+  inp1.placeholder = 'Concepto (ej. Alquiler)';
+  inp1.value = name;
+  const inp2 = document.createElement('input');
+  inp2.type = 'number';
+  inp2.placeholder = 'Monto';
+  inp2.min = '0';
+  inp2.step = '0.01';
+  inp2.value = amount;
+  const btn = document.createElement('button');
+  btn.className = 'btn-del';
+  btn.textContent = '×';
+  btn.onclick = () => row.remove();
+  row.appendChild(inp1);
+  row.appendChild(inp2);
+  row.appendChild(btn);
+  container.appendChild(row);
+}
+
+function getGastos() {
+  return Array.from(document.querySelectorAll('#gastosContainer .gasto-row')).map(row => {
+    const inputs = row.querySelectorAll('input');
+    return {
+      nombre: inputs[0].value.trim(),
+      monto:  parseFloat(inputs[1].value) || 0
+    };
+  }).filter(g => g.nombre || g.monto);
+}
+
+// ================================================================
+//  CSV PARSING
+// ================================================================
+function parseCsv(raw) {
+  // Strip BOM
+  const text = raw.replace(/^﻿/, '');
+  const lines = text.split(/\r?\n/);
+  const nonEmpty = lines.filter(l => l.trim() !== '');
+  if (nonEmpty.length < 2) return [];
+
+  // Detect delimiter
+  const first = nonEmpty[0];
+  const delim = first.split(';').length > first.split(',').length ? ';' : ',';
+
+  const headers = splitLine(nonEmpty[0], delim).map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
+
+  const rows = [];
+  for (let i = 1; i < nonEmpty.length; i++) {
+    const cells = splitLine(nonEmpty[i], delim);
+    if (cells.every(c => !c.trim())) continue;
+    const obj = {};
+    headers.forEach((h, idx) => {
+      obj[h] = (cells[idx] || '').trim().replace(/^"|"$/g, '');
+    });
+    rows.push(obj);
+  }
+  return rows;
+}
+
+function splitLine(line, delim) {
+  const result = [];
+  let cur = '';
+  let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (ch === delim && !inQ) {
+      result.push(cur); cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  result.push(cur);
+  return result;
+}
+
+function parseAmt(str) {
+  if (!str) return 0;
+  // Remove currency symbols, letters, whitespace — keep digits, . , -
+  let s = str.replace(/[^\d.,\-]/g, '').trim();
+  if (!s) return 0;
+  const hasDot   = s.includes('.');
+  const hasComma = s.includes(',');
+  if (hasDot && hasComma) {
+    const lastDot   = s.lastIndexOf('.');
+    const lastComma = s.lastIndexOf(',');
+    if (lastComma > lastDot) {
+      // 1.234,56 format
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else {
+      // 1,234.56 format
+      s = s.replace(/,/g, '');
+    }
+  } else if (hasComma) {
+    const parts = s.split(',');
+    if (parts.length === 2 && parts[1].length <= 2) {
+      s = s.replace(',', '.'); // decimal comma
+    } else {
+      s = s.replace(/,/g, ''); // thousands comma
+    }
   }
   return parseFloat(s) || 0;
 }
 
-function parseCSV(text) {
-  text = stripBOM(text);
-  const lines = text.split(/\r?\n/).filter(l => l.trim());
-  if (!lines.length) return [];
-  const delim = detectDelimiter(lines[0]);
-  function splitLine(line) {
-    const result = [];
-    let cur = '', inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const c = line[i];
-      if (c === '"') { inQ = !inQ; }
-      else if (c === delim && !inQ) { result.push(cur.trim()); cur = ''; }
-      else { cur += c; }
-    }
-    result.push(cur.trim());
-    return result;
+// Case-insensitive partial key search
+function findKey(keys, ...candidates) {
+  for (const c of candidates) {
+    const found = keys.find(k => k.includes(c.toLowerCase()));
+    if (found !== undefined) return found;
   }
-  const headers = splitLine(lines[0]).map(h => h.replace(/^"|"$/g,'').trim());
-  const rows = [];
-  for (let i = 1; i < lines.length; i++) {
-    const vals = splitLine(lines[i]).map(v => v.replace(/^"|"$/g,'').trim());
-    if (!vals.some(v => v)) continue;
-    const row = {};
-    headers.forEach((h, idx) => { row[h] = vals[idx] || ''; });
-    rows.push(row);
-  }
-  return rows;
+  return null;
 }
 
-function findCol(row, candidates) {
-  for (const c of candidates) {
-    if (row[c] !== undefined) return row[c];
-  }
-  // Fuzzy: partial match
+function mapEmpSales(row) {
   const keys = Object.keys(row);
-  for (const c of candidates) {
-    const found = keys.find(k => k.toLowerCase().includes(c.toLowerCase()));
-    if (found) return row[found];
-  }
-  return '';
+  const nk = findKey(keys, 'nombre del empleado', 'empleado', 'nombre', 'employee');
+  const sk = findKey(keys, 'ventas netas', 'ventas', 'venta', 'sales', 'neto');
+  return [nk ? row[nk] : '', sk ? parseAmt(row[sk]) : 0];
 }
 
-// ─── FILE HANDLING ────────────────────────────────────────────────────────────
-function handleDrag(e, el) { e.preventDefault(); el.classList.add('drag'); }
-function handleDrop(e, section) {
-  e.preventDefault();
-  const zone = document.getElementById('upload-' + section);
-  zone.classList.remove('drag');
-  const file = e.dataTransfer.files[0];
-  if (file) processFile(file, section);
-}
-function handleFileInput(e, section) {
-  const file = e.target.files[0];
-  if (file) processFile(file, section);
+function mapCatSales(row) {
+  const keys = Object.keys(row);
+  const ck = findKey(keys, 'categoria', 'categoría', 'category', 'cat');
+  const sk = findKey(keys, 'ventas netas', 'ventas', 'venta', 'sales', 'neto');
+  return [ck ? row[ck] : '', sk ? parseAmt(row[sk]) : 0];
 }
 
-function processFile(file, section) {
+function mapHours(row) {
+  const keys = Object.keys(row);
+  const nk = findKey(keys, 'nombre del empleado', 'empleado', 'nombre', 'employee');
+  const hk = findKey(keys, 'total de horas', 'horas', 'hours');
+  return [nk ? row[nk] : '', hk ? parseAmt(row[hk]) : 0];
+}
+
+const MAPPERS = { empSales: mapEmpSales, catSales: mapCatSales, hours: mapHours };
+
+// ================================================================
+//  FILE LOADING
+// ================================================================
+function loadCsvIntoSection(text, section, filename) {
+  const parsed = parseCsv(text);
+  if (!parsed.length) { toast('No se encontraron datos en el CSV.', 'error'); return; }
+
+  // Clear existing rows
+  document.getElementById('tbody-' + section).innerHTML = '';
+
+  const mapper = MAPPERS[section];
+  parsed.forEach(row => {
+    const vals = mapper(row);
+    addInputRow(section, vals);
+  });
+
+  const chip = document.getElementById('chip-' + section);
+  chip.textContent = filename;
+  chip.style.display = 'inline-block';
+
+  toast(`${parsed.length} filas cargadas desde "${filename}".`, 'success');
+}
+
+function onFileSelect(event, section) {
+  const file = event.target.files[0];
+  if (!file) return;
   const reader = new FileReader();
-  reader.onload = (e) => {
-    const rows = parseCSV(e.target.result);
-    const zone = document.getElementById('upload-' + section);
-    zone.classList.add('has-file');
-    document.getElementById(section + '-filename').textContent = file.name;
-    populateTable(section, rows);
-    showToast('Archivo cargado: ' + file.name);
-  };
+  reader.onload = e => loadCsvIntoSection(e.target.result, section, file.name);
   reader.readAsText(file, 'UTF-8');
 }
 
-// ─── TABLE POPULATION ────────────────────────────────────────────────────────
-function populateTable(section, rows) {
-  const tbody = document.getElementById(section + '-tbody');
-  tbody.innerHTML = '';
-  if (section === 'sales') {
-    rows.forEach(r => {
-      const name = findCol(r, ['Nombre del empleado','Empleado','nombre','employee','name']);
-      const amt  = findCol(r, ['Ventas netas','ventas netas','Net sales','Net Sales','Ventas','ventas']);
-      if (name || amt) addDataRow('sales', name, amt);
-    });
-  } else if (section === 'cats') {
-    rows.forEach(r => {
-      const cat = findCol(r, ['Categoria','Categoría','categoria','Category','category']);
-      const amt = findCol(r, ['Ventas netas','ventas netas','Net sales','Net Sales','Ventas','ventas']);
-      if (cat || amt) addDataRow('cats', cat, amt);
-    });
-  } else if (section === 'hours') {
-    rows.forEach(r => {
-      const emp = findCol(r, ['Empleado','empleado','Nombre del empleado','Employee','employee','name']);
-      const hrs = findCol(r, ['Total de horas','total de horas','Horas','horas','Hours','hours','Total Hours']);
-      if (emp || hrs) addDataRow('hours', emp, hrs);
-    });
-  }
-  updateBadge(section);
-  refreshEmployeeConfig();
+// ================================================================
+//  DRAG & DROP
+// ================================================================
+function dzOver(e, id) {
+  e.preventDefault();
+  document.getElementById(id).classList.add('dragover');
+}
+function dzLeave(id) {
+  document.getElementById(id).classList.remove('dragover');
+}
+function dzDrop(e, id, section) {
+  e.preventDefault();
+  document.getElementById(id).classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => loadCsvIntoSection(ev.target.result, section, file.name);
+  reader.readAsText(file, 'UTF-8');
 }
 
-// ─── MANUAL TABLE ROWS ────────────────────────────────────────────────────────
-function addDataRow(section, col1='', col2='') {
-  const tbody = document.getElementById(section + '-tbody');
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td contenteditable="true" class="cell-col1">${escHtml(String(col1))}</td>
-    <td contenteditable="true" class="cell-col2">${escHtml(String(col2))}</td>
-    <td class="del-cell"><button class="del-row-btn" onclick="delRow(this)" title="Eliminar">✕</button></td>
-  `;
-  tr.querySelectorAll('[contenteditable]').forEach(td => {
-    td.addEventListener('input', () => { updateBadge(section); refreshEmployeeConfig(); });
-    td.addEventListener('blur', () => { updateBadge(section); refreshEmployeeConfig(); });
-  });
-  tbody.appendChild(tr);
-  updateBadge(section);
-}
+// ================================================================
+//  CALCULAR
+// ================================================================
+function calcular() {
+  const sym       = document.getElementById('cfgCurrency').value || '$';
+  const defPct    = parseFloat(document.getElementById('cfgCommission').value)  || 0;
+  const consigPct = parseFloat(document.getElementById('cfgConsignment').value) || 0;
+  const hourly    = document.getElementById('cfgSalaryMode').checked;
+  const overrides = getOverrides();
+  const gastos    = getGastos();
 
-function delRow(btn) {
-  const tr = btn.closest('tr');
-  const tbody = tr.parentElement;
-  const section = tbody.id.replace('-tbody','');
-  tr.remove();
-  updateBadge(section);
-  refreshEmployeeConfig();
-}
+  const empData  = getSectionData('empSales');
+  const catData  = getSectionData('catSales');
+  const hrsData  = getSectionData('hours');
 
-function escHtml(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function updateBadge(section) {
-  const count = document.getElementById(section + '-tbody').querySelectorAll('tr').length;
-  document.getElementById(section + '-badge').textContent = count + ' fila' + (count !== 1 ? 's' : '');
-}
-
-// ─── READ TABLE DATA ──────────────────────────────────────────────────────────
-function readTableData(section) {
-  const tbody = document.getElementById(section + '-tbody');
-  const rows = [];
-  tbody.querySelectorAll('tr').forEach(tr => {
-    const cells = tr.querySelectorAll('td[contenteditable]');
-    if (cells.length >= 2) {
-      const c1 = cells[0].textContent.trim();
-      const c2 = cells[1].textContent.trim();
-      if (c1 || c2) rows.push([c1, c2]);
-    }
-  });
-  return rows;
-}
-
-// ─── EMPLOYEE CONFIG (overrides + salary) ────────────────────────────────────
-function refreshEmployeeConfig() {
-  const rows = readTableData('sales');
-  const employees = rows.map(r => r[0]).filter(Boolean);
-
-  // Commission overrides
-  const overridesWrap = document.getElementById('overrides-wrap');
-  if (!employees.length) {
-    overridesWrap.innerHTML = '<div style="font-size:0.82rem;color:var(--text-light)">Carga los datos de ventas para ver los empleados aquí.</div>';
-  } else {
-    // Preserve existing values
-    const existing = {};
-    overridesWrap.querySelectorAll('tr[data-emp]').forEach(tr => {
-      existing[tr.dataset.emp] = tr.querySelector('input').value;
-    });
-    overridesWrap.innerHTML = `
-      <div class="overrides-table-wrap">
-        <table class="overrides-table">
-          <thead><tr><th>Empleado</th><th>Comisión personalizada (%)</th></tr></thead>
-          <tbody>
-            ${employees.map(emp => `
-              <tr data-emp="${escHtml(emp)}">
-                <td>${escHtml(emp)}</td>
-                <td><input type="number" class="override-input" data-emp="${escHtml(emp)}"
-                     placeholder="(por defecto)" min="0" max="100" step="0.1"
-                     value="${existing[emp] !== undefined ? escHtml(existing[emp]) : ''}"></td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  }
-
-  // Salary fixed
-  const salaryList = document.getElementById('salary-fixed-list');
-  if (!employees.length) {
-    salaryList.innerHTML = '<div style="font-size:0.82rem;color:var(--text-light)">Carga los datos de ventas para ver los empleados aquí.</div>';
-  } else {
-    const existingSal = {};
-    salaryList.querySelectorAll('.salary-emp-row').forEach(row => {
-      const inp = row.querySelector('input');
-      existingSal[row.dataset.emp] = inp ? inp.value : '';
-    });
-    salaryList.innerHTML = employees.map(emp => `
-      <div class="salary-emp-row" data-emp="${escHtml(emp)}">
-        <span class="emp-name">${escHtml(emp)}</span>
-        <input type="number" class="salary-fixed-input" data-emp="${escHtml(emp)}"
-               placeholder="0.00" min="0" step="0.01"
-               value="${existingSal[emp] !== undefined ? escHtml(existingSal[emp]) : ''}">
-      </div>`).join('');
-  }
-}
-
-// ─── EXPENSES ────────────────────────────────────────────────────────────────
-function addExpenseRow(name='', amount='') {
-  const list = document.getElementById('expenses-list');
-  const row = document.createElement('div');
-  row.className = 'expense-row';
-  row.innerHTML = `
-    <input type="text" placeholder="Ej: Materia prima" value="${escHtml(String(name))}">
-    <input type="number" placeholder="0.00" min="0" step="0.01" value="${escHtml(String(amount))}">
-    <button class="btn-icon" onclick="this.closest('.expense-row').remove()" title="Eliminar">✕</button>
-  `;
-  list.appendChild(row);
-}
-
-// ─── CALCULATE ────────────────────────────────────────────────────────────────
-function calculate() {
-  const salesRows = readTableData('sales');
-  const catsRows  = readTableData('cats');
-  const hoursRows = readTableData('hours');
-
-  if (!salesRows.length && !catsRows.length) {
-    showToast('⚠️ Ingresa al menos ventas por empleado o por categoría.');
-    return;
-  }
-
-  const defaultCommPct = parseFloat(document.getElementById('cfg-commission').value) || 0;
-  const consignPct     = parseFloat(document.getElementById('cfg-consignment').value) || 0;
-  const salaryMode     = document.querySelector('input[name="salary-mode"]:checked').value;
-  const hourlyRate     = parseFloat(document.getElementById('cfg-hourly-rate').value) || 0;
-
-  // Commission overrides map
-  const overrideMap = {};
-  document.querySelectorAll('.override-input').forEach(inp => {
-    const v = inp.value.trim();
-    if (v !== '') overrideMap[inp.dataset.emp] = parseFloat(v) || 0;
-  });
-
-  // Salary fixed map
-  const salaryFixedMap = {};
-  document.querySelectorAll('.salary-fixed-input').forEach(inp => {
-    salaryFixedMap[inp.dataset.emp] = parseFloat(inp.value) || 0;
-  });
-
-  // Hours map
+  // Build hours lookup
   const hoursMap = {};
-  hoursRows.forEach(([emp, hrs]) => {
-    if (emp) hoursMap[emp] = parseFloat(hrs) || 0;
-  });
+  hrsData.forEach(([emp, hrs]) => { if (emp) hoursMap[emp.trim()] = parseFloat(hrs) || 0; });
 
-  // ── Block 1: Commissions ──
-  const commBody = document.getElementById('res-commissions-body');
-  commBody.innerHTML = '';
-  let totalCommissions = 0;
-  let totalSalaries = 0;
-  let totalIncome = 0;
+  // ---- Block 1: Comisiones ----
+  const comBody = document.getElementById('res-comisiones');
+  comBody.innerHTML = '';
 
-  salesRows.forEach(([emp, amtRaw]) => {
-    if (!emp) return;
-    const sales = parseAmount(amtRaw);
-    totalIncome += sales;
-    const pct = overrideMap[emp] !== undefined ? overrideMap[emp] : defaultCommPct;
-    const comm = sales * pct / 100;
-    let salary = 0;
-    if (salaryMode === 'fixed') {
-      salary = salaryFixedMap[emp] || 0;
+  let sumVentasEmp = 0;
+  let sumComision  = 0;
+  let sumSalario   = 0;
+
+  empData.forEach(([empRaw, ventasRaw]) => {
+    const emp    = empRaw || '—';
+    const ventas = parseFloat(ventasRaw) || 0;
+    sumVentasEmp += ventas;
+
+    const ov  = overrides[emp] || {};
+    const pct = (ov.pct !== null && ov.pct !== undefined) ? ov.pct : defPct;
+
+    let salBase;
+    if (hourly) {
+      const tarifa = (ov.sal != null) ? ov.sal : 0;
+      const horas  = hoursMap[emp] || 0;
+      salBase = tarifa * horas;
     } else {
-      const hrs = hoursMap[emp] || 0;
-      salary = hrs * hourlyRate;
+      salBase = (ov.sal != null) ? ov.sal : 0;
     }
-    const total = comm + salary;
-    totalCommissions += comm;
-    totalSalaries += salary;
-    commBody.insertAdjacentHTML('beforeend', `
-      <tr>
-        <td>${escHtml(emp)}</td>
-        <td class="amount">${fmt(sales)}</td>
-        <td class="amount">${pct.toFixed(1)}%</td>
-        <td class="amount">${fmt(comm)}</td>
-        <td class="amount">${fmt(salary)}</td>
-        <td class="amount highlight">${fmt(total)}</td>
-      </tr>`);
+
+    const comMonto = ventas * pct / 100;
+    const total    = comMonto + salBase;
+    sumComision   += comMonto;
+    sumSalario    += salBase;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escH(emp)}</td>
+      <td class="num">${fmtAmt(sym, ventas)}</td>
+      <td class="num">${pct.toFixed(2)}%</td>
+      <td class="num">${fmtAmt(sym, comMonto)}</td>
+      <td class="num">${fmtAmt(sym, salBase)}</td>
+      <td class="num" style="font-weight:800;">${fmtAmt(sym, total)}</td>
+    `;
+    comBody.appendChild(tr);
   });
-  // Totals row
-  commBody.insertAdjacentHTML('beforeend', `
-    <tr>
-      <td><strong>Total</strong></td>
-      <td class="amount">${fmt(totalIncome)}</td>
-      <td class="amount">—</td>
-      <td class="amount">${fmt(totalCommissions)}</td>
-      <td class="amount">${fmt(totalSalaries)}</td>
-      <td class="amount">${fmt(totalCommissions + totalSalaries)}</td>
-    </tr>`);
 
-  // ── Block 2: Consignment ──
-  const consBody = document.getElementById('res-consignment-body');
-  consBody.innerHTML = '';
-  let totalConsignment = 0;
-  let totalCatSales = 0;
-
-  catsRows.forEach(([cat, amtRaw]) => {
-    if (!cat) return;
-    const sales = parseAmount(amtRaw);
-    totalCatSales += sales;
-    const pay = sales * consignPct / 100;
-    totalConsignment += pay;
-    consBody.insertAdjacentHTML('beforeend', `
-      <tr>
-        <td>${escHtml(cat)}</td>
-        <td class="amount">${fmt(sales)}</td>
-        <td class="amount">${consignPct.toFixed(1)}%</td>
-        <td class="amount highlight">${fmt(pay)}</td>
-      </tr>`);
-  });
-  consBody.insertAdjacentHTML('beforeend', `
-    <tr>
-      <td><strong>Total</strong></td>
-      <td class="amount">${fmt(totalCatSales)}</td>
-      <td class="amount">—</td>
-      <td class="amount">${fmt(totalConsignment)}</td>
-    </tr>`);
-
-  // ── Block 3: Other expenses ──
-  const expBody = document.getElementById('res-expenses-body');
-  expBody.innerHTML = '';
-  let totalOtherExp = 0;
-  const expRows = document.querySelectorAll('.expense-row');
-  expRows.forEach(row => {
-    const name = row.querySelector('input[type="text"]').value.trim();
-    const amt = parseFloat(row.querySelector('input[type="number"]').value) || 0;
-    if (!name && !amt) return;
-    totalOtherExp += amt;
-    expBody.insertAdjacentHTML('beforeend', `
-      <tr>
-        <td>${escHtml(name || '—')}</td>
-        <td class="amount">${fmt(amt)}</td>
-      </tr>`);
-  });
-  expBody.insertAdjacentHTML('beforeend', `
-    <tr>
-      <td><strong>Subtotal</strong></td>
-      <td class="amount">${fmt(totalOtherExp)}</td>
-    </tr>`);
-  document.getElementById('res-expenses-card').style.display = expRows.length ? '' : 'none';
-
-  // ── Block 4: Net Balance ──
-  // Total income: combine employee sales + category sales (if no employee sales, use category total as proxy)
-  // But we don't double-count: use the larger of the two, or just show both components
-  const totalPayroll = totalCommissions + totalSalaries;
-  const totalDeductions = totalPayroll + totalConsignment + totalOtherExp;
-  const grandIncome = totalIncome || totalCatSales; // fallback
-  const netBalance = grandIncome - totalDeductions;
-
-  const balanceRows = document.getElementById('balance-rows');
-  balanceRows.innerHTML = `
-    <div class="balance-row">
-      <span class="label">Ingresos totales (ventas empleados)</span>
-      <span class="val">${fmt(totalIncome)}</span>
-    </div>
-    ${totalCatSales ? `<div class="balance-row">
-      <span class="label">Ingresos por categorías</span>
-      <span class="val">${fmt(totalCatSales)}</span>
-    </div>` : ''}
-    <div class="balance-row">
-      <span class="label">− Comisiones y salarios</span>
-      <span class="val">−${fmt(totalPayroll)}</span>
-    </div>
-    <div class="balance-row">
-      <span class="label">− Pagos de consignación</span>
-      <span class="val">−${fmt(totalConsignment)}</span>
-    </div>
-    <div class="balance-row">
-      <span class="label">− Otros gastos</span>
-      <span class="val">−${fmt(totalOtherExp)}</span>
-    </div>
-    <div class="balance-row total">
-      <span class="label">Balance neto</span>
-      <span class="val ${netBalance >= 0 ? 'positive' : 'negative'}">${fmt(netBalance)}</span>
-    </div>`;
-
-  // Show results
-  const resultsEl = document.getElementById('results-section');
-  resultsEl.classList.add('visible');
-  setTimeout(() => resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-  showToast('✅ Liquidación calculada');
-}
-
-// ─── RESET ────────────────────────────────────────────────────────────────────
-document.getElementById('btn-reset').addEventListener('click', () => {
-  if (!confirm('¿Reiniciar todo? Se borrarán todos los datos ingresados.')) return;
-  // Clear tables
-  ['sales','cats','hours'].forEach(s => {
-    document.getElementById(s + '-tbody').innerHTML = '';
-    updateBadge(s);
-    document.getElementById(s + '-filename').textContent = '';
-    document.getElementById('upload-' + s).classList.remove('has-file');
-    // Reset file input
-    const fi = document.querySelector('#upload-' + s + ' input[type="file"]');
-    if (fi) fi.value = '';
-  });
-  // Clear expenses
-  document.getElementById('expenses-list').innerHTML = '';
-  // Reset config
-  document.getElementById('cfg-commission').value = '10';
-  document.getElementById('cfg-consignment').value = '30';
-  document.getElementById('cfg-currency').value = '$';
-  document.getElementById('cfg-hourly-rate').value = '0';
-  document.getElementById('sm-fixed').checked = true;
-  document.getElementById('salary-fixed-wrap').classList.add('active');
-  document.getElementById('salary-hourly-wrap').classList.remove('active');
-  // Clear results
-  document.getElementById('results-section').classList.remove('visible');
-  refreshEmployeeConfig();
-  showToast('Nueva liquidación iniciada');
-});
-
-// ─── TOAST ───────────────────────────────────────────────────────────────────
-let toastTimeout;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => t.classList.remove('show'), 2800);
-}
-
-// ─── INIT ────────────────────────────────────────────────────────────────────
-// Add one empty row each section to prompt user
-addDataRow('sales');
-addDataRow('cats');
-addDataRow('hours');
-addExpenseRow();
-refreshEmployeeConfig();
-
-// Open config by default
-document.querySelector('#config-card .card-header').click();
-// The config body was set to open in CSS already, double-click would close it, so just re-ensure
-setTimeout(() => {
-  const cb = document.getElementById('config-body');
-  if (!cb.classList.contains('open')) {
-    cb.classList.add('open');
-    cb.previousElementSibling.classList.add('open');
+  if (empData.length === 0) {
+    comBody.innerHTML = '<tr><td colspan="6" style="color:var(--gray-600);font-style:italic;padding:14px 12px;">Sin datos de empleados.</td></tr>';
+  } else {
+    const sub = document.createElement('tr');
+    sub.className = 'sub';
+    sub.innerHTML = `
+      <td colspan="3" style="padding:9px 12px;">Subtotal</td>
+      <td class="num" style="padding:9px 12px;">${fmtAmt(sym, sumComision)}</td>
+      <td class="num" style="padding:9px 12px;">${fmtAmt(sym, sumSalario)}</td>
+      <td class="num" style="padding:9px 12px;font-weight:800;">${fmtAmt(sym, sumComision + sumSalario)}</td>
+    `;
+    comBody.appendChild(sub);
   }
-}, 0);
+
+  // ---- Block 2: Consignación ----
+  const conBody = document.getElementById('res-consignacion');
+  conBody.innerHTML = '';
+
+  let sumVentasCat  = 0;
+  let sumConsignado = 0;
+
+  catData.forEach(([catRaw, ventasRaw]) => {
+    const cat    = catRaw || '—';
+    const ventas = parseFloat(ventasRaw) || 0;
+    sumVentasCat  += ventas;
+    const monto    = ventas * consigPct / 100;
+    sumConsignado += monto;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escH(cat)}</td>
+      <td class="num">${fmtAmt(sym, ventas)}</td>
+      <td class="num">${consigPct.toFixed(2)}%</td>
+      <td class="num">${fmtAmt(sym, monto)}</td>
+    `;
+    conBody.appendChild(tr);
+  });
+
+  if (catData.length === 0) {
+    conBody.innerHTML = '<tr><td colspan="4" style="color:var(--gray-600);font-style:italic;padding:14px 12px;">Sin datos de categorías.</td></tr>';
+  } else {
+    const sub = document.createElement('tr');
+    sub.className = 'sub';
+    sub.innerHTML = `
+      <td style="padding:9px 12px;">Subtotal</td>
+      <td class="num" style="padding:9px 12px;">${fmtAmt(sym, sumVentasCat)}</td>
+      <td></td>
+      <td class="num" style="padding:9px 12px;">${fmtAmt(sym, sumConsignado)}</td>
+    `;
+    conBody.appendChild(sub);
+  }
+
+  // ---- Block 3: Otros gastos ----
+  const gastBody = document.getElementById('res-gastos');
+  gastBody.innerHTML = '';
+  let sumGastos = 0;
+
+  if (gastos.length === 0) {
+    gastBody.innerHTML = '<tr><td colspan="2" style="color:var(--gray-600);font-style:italic;padding:14px 12px;">Sin otros gastos registrados.</td></tr>';
+  } else {
+    gastos.forEach(g => {
+      sumGastos += g.monto;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td style="padding:9px 12px;">${escH(g.nombre)}</td><td class="num" style="padding:9px 12px;">${fmtAmt(sym, g.monto)}</td>`;
+      gastBody.appendChild(tr);
+    });
+    const sub = document.createElement('tr');
+    sub.className = 'sub';
+    sub.innerHTML = `
+      <td style="padding:9px 12px;">Subtotal</td>
+      <td class="num" style="padding:9px 12px;">${fmtAmt(sym, sumGastos)}</td>
+    `;
+    gastBody.appendChild(sub);
+  }
+
+  // ---- Block 4: Net summary ----
+  // Ingresos = employee sales (if any), else category sales
+  const ingresos     = sumVentasEmp > 0 ? sumVentasEmp : sumVentasCat;
+  const totalEgresos = (sumComision + sumSalario) + sumConsignado + sumGastos;
+  const saldo        = ingresos - totalEgresos;
+  const positive     = saldo >= 0;
+
+  const netEl = document.getElementById('netValue');
+  netEl.textContent = fmtAmt(sym, saldo);
+  netEl.className   = 'net-value ' + (positive ? 'positive' : 'negative');
+
+  const grid = document.getElementById('netGrid');
+  grid.innerHTML = `
+    <div class="net-item">
+      <span class="ni-lbl">Ingresos Totales</span>
+      <span class="ni-val income">${fmtAmt(sym, ingresos)}</span>
+    </div>
+    <div class="net-item">
+      <span class="ni-lbl">Comisiones</span>
+      <span class="ni-val expense">−${fmtAmt(sym, sumComision)}</span>
+    </div>
+    <div class="net-item">
+      <span class="ni-lbl">Salarios Base</span>
+      <span class="ni-val expense">−${fmtAmt(sym, sumSalario)}</span>
+    </div>
+    <div class="net-item">
+      <span class="ni-lbl">Consignación</span>
+      <span class="ni-val expense">−${fmtAmt(sym, sumConsignado)}</span>
+    </div>
+    <div class="net-item">
+      <span class="ni-lbl">Otros Gastos</span>
+      <span class="ni-val expense">−${fmtAmt(sym, sumGastos)}</span>
+    </div>
+    <div class="net-item ${positive ? 'net-highlight' : 'net-highlight-neg'}" style="background:${positive ? 'var(--green-light)' : '#ffebee'};">
+      <span class="ni-lbl">Saldo Neto</span>
+      <span class="ni-val ${positive ? 'income' : 'expense'}">${fmtAmt(sym, saldo)}</span>
+    </div>
+  `;
+
+  // Show results & scroll
+  const resultsEl = document.getElementById('results');
+  resultsEl.classList.add('visible');
+  setTimeout(() => resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+
+  toast('Liquidación calculada correctamente.', 'success');
+}
+
+// ================================================================
+//  RESET
+// ================================================================
+function resetAll() {
+  if (!confirm('¿Borrar todos los datos de las tablas?\n(La configuración se mantiene)')) return;
+  ['empSales', 'catSales', 'hours'].forEach(s => clearSection(s));
+  document.getElementById('results').classList.remove('visible');
+  toast('Datos limpiados. Lista para nueva liquidación.');
+}
+
+// ================================================================
+//  FORMATTING
+// ================================================================
+function fmtAmt(sym, val) {
+  const sign = val < 0 ? '-' : '';
+  const abs  = Math.abs(val);
+  return sign + sym + abs.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function escH(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function escA(s) { return escH(s); }
+
+// ================================================================
+//  INIT — add one empty row per section
+// ================================================================
+(function init() {
+  addInputRow('empSales');
+  addInputRow('catSales');
+  addInputRow('hours');
+})();
 </script>
 </body>
 </html>

@@ -347,14 +347,217 @@
     .card-body { padding: 12px; }
     .resumen-total-row { font-size: 1rem; }
   }
+
+  /* ── HISTORY BUTTON ── */
+  .btn-history {
+    background: rgba(255,255,255,0.18);
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-history:hover { background: rgba(255,255,255,0.30); }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+
+  /* ── HISTORY MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius) var(--radius) 0 0;
+    width: 100%;
+    max-width: 640px;
+    margin-top: auto;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -4px 30px rgba(0,0,0,0.18);
+    animation: slideUp 0.22s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1.5px solid var(--gray-100);
+    background: var(--green-light);
+    border-radius: var(--radius) var(--radius) 0 0;
+    flex-shrink: 0;
+  }
+  .modal-header h2 { font-size: 1rem; font-weight: 700; color: var(--green-dark); }
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--gray-500);
+    line-height: 1;
+    padding: 2px 6px;
+  }
+  .modal-body { overflow-y: auto; padding: 16px; flex: 1; }
+  .modal-footer {
+    padding: 12px 16px;
+    border-top: 1.5px solid var(--gray-100);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ── HISTORY ENTRIES ── */
+  .history-empty { text-align: center; color: var(--gray-500); padding: 40px 20px; font-size: 0.95rem; }
+  .history-entry {
+    border: 1.5px solid var(--gray-100);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .history-entry:hover { box-shadow: var(--shadow-md); }
+  .history-entry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--gray-50);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .history-entry-meta { display: flex; flex-direction: column; gap: 2px; }
+  .history-entry-date { font-size: 0.78rem; color: var(--gray-500); }
+  .history-entry-label { font-size: 0.95rem; font-weight: 700; color: var(--gray-900); }
+  .history-entry-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .hbadge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+  }
+  .hbadge-income { background: #e8f5e9; color: var(--green-dark); }
+  .hbadge-net-pos { background: #e8f5e9; color: var(--green-dark); }
+  .hbadge-net-neg { background: #ffebee; color: #c62828; }
+  .history-entry-actions { display: flex; gap: 6px; }
+  .history-entry-detail {
+    display: none;
+    padding: 12px 14px;
+    border-top: 1px solid var(--gray-100);
+    font-size: 0.88rem;
+  }
+  .history-entry-detail.open { display: block; }
+  .detail-section { margin-bottom: 10px; }
+  .detail-section-title { font-weight: 700; color: var(--gray-700); margin-bottom: 5px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; }
+  .detail-table { width: 100%; border-collapse: collapse; }
+  .detail-table td { padding: 4px 6px; border-bottom: 1px solid var(--gray-100); font-size: 0.86rem; }
+  .detail-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .detail-table tr:last-child td { border-bottom: none; }
+  .detail-net {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.05rem;
+    font-weight: 800;
+    padding: 8px 0 0;
+    border-top: 2px solid var(--gray-100);
+    margin-top: 6px;
+  }
+  .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+  .btn-outline {
+    background: white;
+    border: 1.5px solid var(--gray-300);
+    color: var(--gray-700);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.12s;
+  }
+  .btn-outline:hover { background: var(--gray-50); }
+  .btn-clear-all {
+    background: #ffebee;
+    color: #c62828;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-clear-all:hover { background: #ffcdd2; }
+
+  /* ── SAVE LABEL PROMPT ── */
+  .save-label-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: #fffde7;
+    border: 1.5px solid #ffe082;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .save-label-row input {
+    flex: 1;
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    font-size: 0.9rem;
+  }
+  .save-label-row input:focus { outline: none; border-color: var(--green-main); }
+  .btn-save-hist {
+    background: var(--green-main);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-save-hist:hover { background: var(--green-dark); }
 </style>
 </head>
 <body>
 
 <header class="app-header">
   <h1>&#127800; Liquidador de Boutique</h1>
-  <button class="btn-reset" onclick="resetAll()">&#8635; Nueva Liquidaci&oacute;n</button>
+  <div class="header-actions">
+    <button class="btn-history" onclick="openHistory()">&#128221; Historial</button>
+    <button class="btn-reset" onclick="resetAll()">&#8635; Nueva Liquidaci&oacute;n</button>
+  </div>
 </header>
+
+<!-- ══════════════════ HISTORY MODAL ══════════════════ -->
+<div class="modal-overlay" id="historyModal" onclick="closeHistoryOnBackdrop(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>&#128221; Historial de Liquidaciones</h2>
+      <button class="modal-close" onclick="closeHistory()" title="Cerrar">&times;</button>
+    </div>
+    <div class="modal-body" id="historyBody">
+      <div class="history-empty">No hay liquidaciones guardadas a&uacute;n.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-clear-all" onclick="clearHistory()">&#128465; Borrar todo el historial</button>
+    </div>
+  </div>
+</div>
 
 <main class="main">
 
@@ -534,6 +737,10 @@
   <div class="calcular-area">
     <button class="btn btn-calcular" onclick="calcular()">&#9654;&#65038; Calcular Liquidaci&oacute;n</button>
     <div class="calcular-hint">Revise todos los datos y la configuraci&oacute;n antes de calcular.</div>
+    <div class="save-label-row" id="saveRow" style="display:none">
+      <input type="text" id="saveLabel" placeholder="Nombre de esta liquidaci&oacute;n (ej: Junio 2025)" maxlength="60">
+      <button class="btn-save-hist" onclick="saveCurrentToHistory()">&#128190; Guardar en historial</button>
+    </div>
   </div>
 
   <!-- ══════════════════ RESULTS ══════════════════ -->
@@ -1170,6 +1377,9 @@ function calcular() {
   const sec = document.getElementById('resultsSection');
   sec.classList.add('visible');
   setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+
+  // Show save-to-history prompt
+  document.getElementById('saveRow').style.display = 'flex';
 }
 
 // ─── RESET ────────────────────────────────────────────────────────────────────
@@ -1192,7 +1402,197 @@ function resetAll() {
   document.getElementById('salary-hourly-hint').style.display = '';
 
   document.getElementById('resultsSection').classList.remove('visible');
+  document.getElementById('saveRow').style.display = 'none';
+  document.getElementById('saveLabel').value = '';
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── HISTORY ─────────────────────────────────────────────────────────────────
+const HISTORY_KEY = 'liquidador_historial_v1';
+
+function loadHistoryData() {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; }
+  catch(e) { return []; }
+}
+function saveHistoryData(arr) {
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr)); } catch(e) {}
+}
+
+// Called after calcular() — shows the save row with the last snapshot
+let _lastSnapshot = null;
+
+function captureSnapshot(label) {
+  const defaultComm = parseFloat(document.getElementById('cfg-default-commission').value) || 0;
+  const consignPct  = parseFloat(document.getElementById('cfg-consignment').value) || 0;
+  const hourlyMode  = document.getElementById('cfg-salary-mode').checked;
+  const sym         = document.getElementById('cfg-currency').value || '$';
+
+  const empData       = getEmpData();
+  const catData       = getCatData();
+  const hrsMap        = getHrsMap();
+  const expenses      = getExpenses();
+  const commOverrides = getCommOverrides();
+  const fixedSals     = getFixedSalaries();
+  const hourlyRates   = getHourlyRates();
+
+  let sumSales = 0, sumComm = 0, sumSal = 0;
+  const empRows = empData.map(({ name, sales }) => {
+    const pct  = commOverrides.hasOwnProperty(name) ? commOverrides[name] : defaultComm;
+    const comm = sales * pct / 100;
+    const baseSal = hourlyMode
+      ? (hourlyRates[name] || 0) * (hrsMap[name] || 0)
+      : (fixedSals[name] || 0);
+    sumSales += sales; sumComm += comm; sumSal += baseSal;
+    return { name, sales, pct, comm, baseSal, total: comm + baseSal };
+  });
+
+  let sumCatSales = 0, sumConsign = 0;
+  const catRows = catData.map(({ cat, sales }) => {
+    const amt = sales * consignPct / 100;
+    sumCatSales += sales; sumConsign += amt;
+    return { cat, sales, pct: consignPct, amt };
+  });
+
+  let sumExp = 0;
+  const expRows = expenses.map(({ desc, amt }) => { sumExp += amt; return { desc, amt }; });
+
+  const revenue = empData.length > 0 ? sumSales : sumCatSales;
+  const net = revenue - sumComm - sumSal - sumConsign - sumExp;
+
+  return {
+    id: Date.now(),
+    label: label || '',
+    date: new Date().toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }),
+    sym,
+    revenue, sumComm, sumSal, sumConsign, sumExp, net,
+    empRows, catRows, expRows,
+  };
+}
+
+function saveCurrentToHistory() {
+  const label = document.getElementById('saveLabel').value.trim() ||
+    new Date().toLocaleDateString('es', { month: 'long', year: 'numeric' });
+  const snap = captureSnapshot(label);
+  const arr = loadHistoryData();
+  arr.unshift(snap);
+  saveHistoryData(arr);
+  document.getElementById('saveRow').style.display = 'none';
+  document.getElementById('saveLabel').value = '';
+  showToast('Liquidación guardada en el historial ✓');
+}
+
+function fmtH(sym, n) {
+  return sym + (parseFloat(n)||0).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function renderHistory() {
+  const arr = loadHistoryData();
+  const body = document.getElementById('historyBody');
+  if (!arr.length) {
+    body.innerHTML = '<div class="history-empty">No hay liquidaciones guardadas a&uacute;n.<br><span style="font-size:0.82rem">Despu&eacute;s de calcular, usa el bot&oacute;n "Guardar en historial".</span></div>';
+    return;
+  }
+  body.innerHTML = arr.map((s, idx) => {
+    const netClass = s.net >= 0 ? 'hbadge-net-pos' : 'hbadge-net-neg';
+    const netLabel = s.net >= 0 ? '&#9650; ' : '&#9660; ';
+    const empDetail = s.empRows.length ? s.empRows.map(r =>
+      `<tr><td>${esc(r.name)}</td><td>${fmtH(s.sym,r.total)}</td></tr>`
+    ).join('') : '<tr><td colspan="2" style="color:#9e9e9e;font-size:0.82rem">Sin datos</td></tr>';
+    const catDetail = s.catRows.length ? s.catRows.map(r =>
+      `<tr><td>${esc(r.cat)}</td><td>${fmtH(s.sym,r.amt)}</td></tr>`
+    ).join('') : '<tr><td colspan="2" style="color:#9e9e9e;font-size:0.82rem">Sin datos</td></tr>';
+    const expDetail = s.expRows.length ? s.expRows.map(r =>
+      `<tr><td>${esc(r.desc)}</td><td>${fmtH(s.sym,r.amt)}</td></tr>`
+    ).join('') : '<tr><td colspan="2" style="color:#9e9e9e;font-size:0.82rem">Sin gastos</td></tr>';
+
+    return `
+    <div class="history-entry" id="hentry-${s.id}">
+      <div class="history-entry-header">
+        <div class="history-entry-meta">
+          <span class="history-entry-date">${s.date}</span>
+          <span class="history-entry-label">${esc(s.label)}</span>
+        </div>
+        <div class="history-entry-badges">
+          <span class="hbadge hbadge-income">Ingresos: ${fmtH(s.sym,s.revenue)}</span>
+          <span class="hbadge ${netClass}">${netLabel}Saldo: ${fmtH(s.sym,s.net)}</span>
+        </div>
+        <div class="history-entry-actions">
+          <button class="btn btn-outline btn-sm" onclick="toggleHistoryDetail(${s.id})">Ver detalle</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteHistoryEntry(${s.id})">&#128465;</button>
+        </div>
+      </div>
+      <div class="history-entry-detail" id="hdetail-${s.id}">
+        <div class="detail-section">
+          <div class="detail-section-title">Pagos a empleados</div>
+          <table class="detail-table">${empDetail}</table>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">Consignaci&oacute;n</div>
+          <table class="detail-table">${catDetail}</table>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">Otros gastos</div>
+          <table class="detail-table">${expDetail}</table>
+        </div>
+        <div class="detail-net">
+          <span>Saldo neto boutique</span>
+          <span style="color:${s.net>=0?'#388e3c':'#c62828'}">${fmtH(s.sym,s.net)}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleHistoryDetail(id) {
+  const el = document.getElementById('hdetail-' + id);
+  if (el) el.classList.toggle('open');
+}
+
+function deleteHistoryEntry(id) {
+  if (!confirm('¿Eliminar esta liquidación del historial?')) return;
+  const arr = loadHistoryData().filter(s => s.id !== id);
+  saveHistoryData(arr);
+  renderHistory();
+}
+
+function clearHistory() {
+  if (!confirm('¿Borrar todo el historial? Esta acción no se puede deshacer.')) return;
+  saveHistoryData([]);
+  renderHistory();
+  showToast('Historial borrado');
+}
+
+function openHistory() {
+  renderHistory();
+  document.getElementById('historyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeHistory() {
+  document.getElementById('historyModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeHistoryOnBackdrop(e) {
+  if (e.target === document.getElementById('historyModal')) closeHistory();
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    Object.assign(t.style, {
+      position:'fixed', bottom:'24px', left:'50%', transform:'translateX(-50%)',
+      background:'#212121', color:'white', padding:'10px 20px', borderRadius:'8px',
+      fontSize:'0.88rem', fontWeight:'600', zIndex:'999', opacity:'0',
+      transition:'opacity 0.2s', pointerEvents:'none', whiteSpace:'nowrap',
+    });
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2400);
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
